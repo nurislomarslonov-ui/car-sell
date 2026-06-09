@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AvtoSavdo Premium | Video & Multimedia Edition</title>
+    <!-- Tailwind CSS v4.0 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-md sticky top-0 z-40 border-b border-slate-100">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black text-blue-600 tracking-wide">AVTO<span class="text-slate-900">SAVDO</span><span class="text-xs bg-red-500 text-white px-1.5 py-0.5 rounded ml-1 uppercase">Premium</span></a>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex flex-col text-right">
+                    <span class="text-sm font-bold text-slate-900">Onlayn Markaz: +998 (71) 200-00-00</span>
+                    <span class="text-xs text-green-600 font-semibold">● Barcha salonlar tarmoqda</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="bg-slate-900 text-white py-16 relative bg-cover bg-center" style="background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80');">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight">Videolar va Real Galereya Bilgan Smart Bozor</h1>
+            <p class="text-lg text-slate-300 max-w-2xl mx-auto mb-10">Har bir avtomobilning video sharhini ko'ring, salonlar vizual ko'rinishi bilan tanishing va onlayn sotib oling.</p>
+            
+            <!-- SMART FILTR PANEL -->
+            <div class="bg-white p-6 rounded-3xl shadow-2xl max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4 text-slate-800 text-left">
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Jonli qidiruv</label>
+                    <input type="text" id="searchInp" oninput="filterCars()" placeholder="Model yoki marka..." class="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl focus:outline-none focus:border-blue-500 font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Avtosalonlar</label>
+                    <select id="filterSalon" onchange="filterCars()" class="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl focus:outline-none focus:border-blue-500 font-medium">
+                        <option value="all">Barcha Salonlar</option>
+                        <option value="salon-1">Driver's Village (Toshkent)</option>
+                        <option value="salon-2">BYD Yunusobod (Toshkent)</option>
+                        <option value="salon-3">Samarkand Auto Drive</option>
+                        <option value="salon-4">Kia Sergeli Filiali</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Brend / Marka</label>
+                    <select id="filterBrand" onchange="filterCars()" class="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl focus:outline-none focus:border-blue-500 font-medium">
+                        <option value="all">Barcha Markalar</option>
+                        <option value="Chevrolet">Chevrolet</option>
+                        <option value="BYD">BYD</option>
+                        <option value="Kia">Kia</option>
+                        <option value="Chery">Chery</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Narxlar</label>
+                    <select id="sortPrice" onchange="filterCars()" class="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl focus:outline-none focus:border-blue-500 font-medium">
+                        <option value="default">Saralash: Standart</option>
+                        <option value="low">Arzonidan qimmatga</option>
+                        <option value="high">Qimmatidan arzonga</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN BODY -->
+    <main class="container mx-auto px-4 py-12 flex-grow">
+        <div class="flex flex-col lg:flex-row gap-8">
+            
+            <!-- CHAP PANEL: SALONLAR GALEREYASI -->
+            <div class="w-full lg:w-1/4">
+                <h2 class="text-xl font-black mb-4 flex items-center gap-2 text-slate-900">🏢 Avtosalonlar & Rasmlari</h2>
+                <div id="salonsContainer" class="space-y-6">
+                    <!-- JS dan keladi -->
+                </div>
+            </div>
+
+            <!-- O'NG PANEL: MASHINALAR KATALOGI -->
+            <div class="w-full lg:w-3/4">
+                <h2 class="text-xl font-black text-slate-900 mb-6">🚗 Mavjud Avtomobillar (<span id="carCount" class="text-blue-600">0</span>)</h2>
+                <div id="carsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- JS dan keladi -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm border-t border-slate-800">
+        <p>&copy; 2026 AvtoSavdo Premium Media. Barcha video kontentlar va huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- VIDEO MODAL OYNASI (WATCH VIDEO) -->
+    <div id="videoModal" class="fixed inset-0 bg-slate-900/80 hidden items-center justify-center z-50 p-4 backdrop-blur-sm">
+        <div class="bg-black rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl relative aspect-video">
+            <button onclick="closeVideoModal()" class="absolute top-4 right-4 bg-white/20 text-white rounded-full w-10 h-10 flex items-center justify-center text-2xl font-bold hover:bg-white/40 z-50 transition">&times;</button>
+            <div id="videoContainer" class="w-full h-full">
+                <!-- Iframe JS orqali o'rnatiladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- XARID QILISH MODAL OYNASI -->
+    <div id="purchaseModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="bg-blue-600 text-white p-6 relative">
+                <h3 class="text-xl font-bold">Onlayn Shartnoma & Kredit</h3>
+                <button onclick="closeModal()" class="absolute top-6 right-6 text-white text-2xl font-bold hover:opacity-75">&times;</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div id="modalCarInfo" class="bg-slate-50 p-4 rounded-2xl border border-slate-100 flex items-center gap-4"></div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <button id="typeFullBtn" onclick="setPurchaseType('full')" class="p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-700 font-bold text-xs">💰 100% To'lov</button>
+                    <button id="typeCreditBtn" onclick="setPurchaseType('credit')" class="p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs">🏦 Kredit (Yillik 18%)</button>
+                </div>
+
+                <div id="creditCalculator" class="hidden bg-amber-50 p-4 rounded-2xl border border-amber-200 text-xs space-y-2">
+                    <div class="flex justify-between"><span>Boshlang'ich to'lov (30%):</span><span id="initialPayText" class="font-bold">0 UZS</span></div>
+                    <div class="flex justify-between pt-2 border-t border-amber-200"><span>Oylik to'lov (36 oy):</span><span id="monthlyPayText" class="font-black text-amber-700 text-sm">0 UZS</span></div>
+                </div>
+
+                <div class="space-y-2">
+                    <input type="text" id="buyerName" placeholder="F.I.Sh" class="w-full border border-slate-200 p-3 rounded-xl text-sm">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" id="buyerPassport" placeholder="Pasport seriyasi" class="w-full border border-slate-200 p-3 rounded-xl text-sm">
+                        <input type="tel" id="buyerPhone" placeholder="Telefon raqam" class="w-full border border-slate-200 p-3 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div id="paymentGateways">
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <label class="border p-2 rounded-xl bg-slate-50 cursor-pointer text-xs font-bold text-cyan-600"><input type="radio" name="payment" value="Click" checked class="mr-1">Click</label>
+                        <label class="border p-2 rounded-xl bg-slate-50 cursor-pointer text-xs font-bold text-emerald-500"><input type="radio" name="payment" value="Payme" class="mr-1">Payme</label>
+                        <label class="border p-2 rounded-xl bg-slate-50 cursor-pointer text-xs font-bold text-purple-600"><input type="radio" name="payment" value="Uzum" class="mr-1">Uzum</label>
+                    </div>
+                </div>
+
+                <button onclick="submitOrder()" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl font-bold transition text-sm">Rasmiylashtirishni tasdiqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT SYSTEM -->
+    <script>
+        // 1. AVTOSALONLAR BAZASI (REAL RASMLAR BILAN)
+        const showrooms = [
+            { id: "salon-1", name: "Driver's Village", city: "Toshkent", address: "Sergeli t., TXAY 10-uy", phone: "+998 (71) 200-70-70", img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=400&q=80" },
+            { id: "salon-2", name: "BYD Yunusobod", city: "Toshkent", address: "Yunusobod t., A.Temur ko'chasi", phone: "+998 (78) 120-00-20", img: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=400&q=80" },
+            { id: "salon-3", name: "Samarkand Auto Drive", city: "Samarqand", address: "Gagarin ko'chasi, 45-uy", phone: "+998 (66) 233-00-11", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=400&q=80" },
+            { id: "salon-4", name: "Kia Sergeli Filiali", city: "Toshkent", address: "Sergeli moshina bozori", phone: "+998 (71) 204-44-44", img: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        // 2. 18 TA MASHINALAR BAZASI (YOUTUBE EMBED VIDEO ID-LARI VA TEXNIK PARAMETRLARI BILAN)
+        const cars = [
+            // CHEVROLET
+            { id: 1, brand: "Chevrolet", model: "Cobalt", position: "4-Pozitsiya AT", price: 156000000, showroomId: "salon-1", status: "Mavjud", type: "Benzin", hp: "105 O.K.", videoId: "b8y18r6mSgM", img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, brand: "Chevrolet", model: "Malibu 2 Turbo", position: "LTZ Premier", price: 410000000, showroomId: "salon-1", status: "Mavjud", type: "Benzin", hp: "253 O.K.", videoId: "A366v7nscC0", img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, brand: "Chevrolet", model: "Tracker 2", position: "Redline Plus", price: 271000000, showroomId: "salon-3", status: "Kam qoldi", type: "Benzin", hp: "132 O.K.", videoId: "I_r36f7y9QY", img: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, brand: "Chevrolet", model: "Tahoe", position: "RST Premium", price: 1150000000, showroomId: "salon-1", status: "Buyurtma", type: "Benzin", hp: "426 O.K.", videoId: "h-g0k7lXgLw", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, brand: "Chevrolet", model: "Captiva 2026", position: "Premier 7-seats", price: 349000000, showroomId: "salon-3", status: "Mavjud", type: "Benzin", hp: "147 O.K.", videoId: "e9uC3fK7SzA", img: "https://images.unsplash.com/photo-1542282088-fe8426682b8f?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, brand: "Chevrolet", model: "Onix", position: "Premier 2", price: 185000000, showroomId: "salon-1", status: "Mavjud", type: "Benzin", hp: "132 O.K.", videoId: "j-UeX_yqf3w", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=500&q=80" },
+            
+            // BYD
+            { id: 7, brand: "BYD", model: "Song Plus DM-i", position: "Flagship 110km", price: 385000000, showroomId: "salon-2", status: "Mavjud", type: "Gibrid", hp: "197 O.K.", videoId: "b8F9XW9E8yA", img: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=500&q=80" },
+            { id: 8, brand: "BYD", model: "Chazor", position: "Comfort plus", price: 265000000, showroomId: "salon-2", status: "Mavjud", type: "Gibrid", hp: "110 O.K.", videoId: "q7M1pM_0b6g", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=500&q=80" },
+            { id: 9, brand: "BYD", model: "Han EV", position: "Flagship AWD", price: 610000000, showroomId: "salon-2", status: "Kam qoldi", type: "Elektro", hp: "517 O.K.", videoId: "f7_YFw-r1XU", img: "https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=500&q=80" },
+            { id: 10, brand: "BYD", model: "Seagull", position: "Flying Edition", price: 165000000, showroomId: "salon-2", status: "Mavjud", type: "Elektro", hp: "75 O.K.", videoId: "81Y6YmFh_x0", img: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=500&q=80" },
+            { id: 11, brand: "BYD", model: "Yuan Up", position: "Flagship 401km", price: 220000000, showroomId: "salon-2", status: "Yangi", type: "Elektro", hp: "177 O.K.", videoId: "78f_y9XyNzA", img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80" },
+            { id: 12, brand: "BYD", model: "Yangwang U8", position: "Luxury Premium", price: 1750000000, showroomId: "salon-2", status: "Buyurtma", type: "Gibrid", hp: "1197 O.K.", videoId: "k_O3-4bK_yA", img: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?auto=format&fit=crop&w=500&q=80" },
+
+            // KIA
+            { id: 13, brand: "Kia", model: "Sonet", position: "Prestige AT", price: 245000000, showroomId: "salon-4", status: "Mavjud", type: "Benzin", hp: "115 O.K.", videoId: "eX01uMv2xM8", img: "https://images.unsplash.com/photo-1625232420993-3b10b067f9ff?auto=format&fit=crop&w=500&q=80" },
+            { id: 14, brand: "Kia", model: "K5", position: "Style Line 2.5", price: 430000000, showroomId: "salon-4", status: "Mavjud", type: "Benzin", hp: "194 O.K.", videoId: "T2aW7Y8J3fQ", img: "https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=500&q=80" },
+            { id: 15, brand: "Kia", model: "Sportage", position: "X-Line Premium", price: 495000000, showroomId: "salon-4", status: "Kam qoldi", type: "Benzin", hp: "180 O.K.", videoId: "9o4fX-D7L3M", img: "https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=500&q=80" },
+            { id: 16, brand: "Kia", model: "EV9", position: "GT-Line AWD", price: 990000000, showroomId: "salon-4", status: "Buyurtma", type: "Elektro", hp: "384 O.K.", videoId: "U3V_M3f5ZzA", img: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=500&q=80" },
+
+            // CHERY
+            { id: 17, brand: "Chery", model: "Tiggo 7 Pro", position: "Luxury", price: 299000000, showroomId: "salon-3", status: "Mavjud", type: "Benzin", hp: "147 O.K.", videoId: "E3J-O4H7hXA", img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80" },
+            { id: 18, brand: "Chery", model: "Arrizo 6 Pro", position: "Wonderful AT", price: 255000000, showroomId: "salon-3", status: "Mavjud", type: "Benzin", hp: "147 O.K.", videoId: "E_b7W9M3fYw", img: "https://images.unsplash.com/photo-1617469767053-d3b508a0d825?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let selectedCar = null;
+        let purchaseType = "full";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderSalons();
+            renderCars(cars);
+        });
+
+        // AVTOSALONLARNI RASMLARI BILAN CHIQARISH
+        function renderSalons() {
+            const container = document.getElementById("salonsContainer");
+            container.innerHTML = showrooms.map(s => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:border-blue-500 transition">
+                    <img src="${s.img}" class="w-full h-28 object-cover bg-slate-100">
+                    <div class="p-3">
+                        <h4 class="font-black text-slate-900 text-sm">${s.name}</h4>
+                        <p class="text-[11px] text-slate-500 mt-1">📍 ${s.address}</p>
+                        <p class="text-[11px] text-blue-600 font-bold mt-0.5">📞 ${s.phone}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // MASHINALAR KATALOGINI CHIQARISH
+        function renderCars(carList) {
+            const grid = document.getElementById("carsGrid");
+            document.getElementById("carCount").innerText = carList.length;
+
+            if(carList.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-medium">Hech narsa topilmadi.</div>`;
+                return;
+            }
+
+            grid.innerHTML = carList.map(car => {
+                const salon = showrooms.find(s => s.id === car.showroomId);
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden hover:shadow-md transition flex flex-col">
+                        <div class="relative">
+                            <img src="${car.img}" alt="${car.model}" class="w-full h-40 object-cover bg-slate-100">
+                            <span class="absolute top-2 right-2 text-[9px] font-black px-2 py-0.5 rounded-full ${car.status==='Mavjud'?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800'}">${car.status}</span>
+                        </div>
+                        <div class="p-4 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-center text-[10px] text-slate-400 font-bold uppercase">
+                                    <span>${car.brand}</span>
+                                    <span class="text-blue-600">${car.type}</span>
+                                </div>
+                                <h3 class="text-lg font-black text-slate-900 mt-0.5">${car.model}</h3>
+                                <p class="text-xs text-slate-400">${car.position}</p>
+                                
+                                <!-- Texnik parametrlar bloklari -->
+                                <div class="grid grid-cols-2 gap-1.5 my-3 text-[11px] bg-slate-50 p-2 rounded-xl border border-slate-100">
+                                    <span class="text-slate-500">⚡ Quvvati: <b class="text-slate-800">${car.hp}</b></span>
+                                    <span class="text-slate-500">🛣️ Probeg: <b class="text-slate-800">0 km</b></span>
+                                </div>
+
+                                <p class="text-[11px] text-slate-600">🏢 Salon: <b class="text-slate-800">${salon.name}</b></p>
+                            </div>
+                            
+                            <!-- Tugmalar va Media -->
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs text-slate-400 font-medium">Narxi:</span>
+                                    <span class="text-md font-black text-slate-900">${car.price.toLocaleString('uz-UZ')} UZS</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 mt-1">
+                                    <button onclick="openVideoModal('${car.videoId}')" class="bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold py-2 rounded-xl border border-red-200 transition flex items-center justify-center gap-1">
+                                        🎬 Video sharh
+                                    </button>
+                                    <button onclick="openPurchaseModal(${car.id})" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-xl transition">
+                                        Xarid qilish
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // QIDIRUV VA SARALASH ENGINE
+        function filterCars() {
+            const searchVal = document.getElementById("searchInp").value.toLowerCase();
+            const salonVal = document.getElementById("filterSalon").value;
+            const brandVal = document.getElementById("filterBrand").value;
+            const sortVal = document.getElementById("sortPrice").value;
+
+            let res = cars.filter(car => {
+                const matchSearch = car.model.toLowerCase().includes(searchVal) || car.brand.toLowerCase().includes(searchVal);
+                const matchSalon = salonVal === "all" || car.showroomId === salonVal;
+                const matchBrand = brandVal === "all" || car.brand === brandVal;
+                return matchSearch && matchSalon && matchBrand;
+            });
+
+            if (sortVal === "low") res.sort((a, b) => a.price - b.price);
+            else if (sortVal === "high") res.sort((a, b) => b.price - a.price);
+
+            renderCars(res);
+        }
+
+        // VIDEO MODAL LOGIKASI
+        function openVideoModal(id) {
+            const container = document.getElementById("videoContainer");
+            // Youtube video xavfsiz iframe ko'rinishida yuklanadi
+            container.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${id}?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            
+            const modal = document.getElementById("videoModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeVideoModal() {
+            document.getElementById("videoContainer").innerHTML = ""; // Videoni butunlay to'xtatish
+            const modal = document.getElementById("videoModal");
+            modal.classList.remove("flex");
+            modal.classList.add("hidden");
+        }
+
+        // XARID QILISH MODAL LOGIKASI
+        function openPurchaseModal(id) {
+            selectedCar = cars.find(c => c.id === id);
+            document.getElementById("modalCarInfo").innerHTML = `
+                <img src="${selectedCar.img}" class="w-14 h-14 object-cover rounded-xl bg-slate-100">
+                <div>
+                    <h4 class="font-black text-slate-900 text-sm">${selectedCar.brand} ${selectedCar.model}</h4>
+                    <p class="text-xs font-black text-blue-600">${selectedCar.price.toLocaleString('uz-UZ')} UZS</p>
+                </div>
+            `;
+            setPurchaseType('full');
+            document.getElementById("purchaseModal").classList.remove("hidden");
+            document.getElementById("purchaseModal").classList.add("flex");
+        }
+
+        function closeModal() {
+            document.getElementById("purchaseModal").classList.remove("flex");
+            document.getElementById("purchaseModal").classList.add("hidden");
+        }
+
+        function setPurchaseType(type) {
+            purchaseType = type;
+            const fullBtn = document.getElementById("typeFullBtn");
+            const creditBtn = document.getElementById("typeCreditBtn");
+            const calcBox = document.getElementById("creditCalculator");
+            const paymentBox = document.getElementById("paymentGateways");
+
+            if(type === 'full') {
+                fullBtn.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-700 font-bold text-xs";
+                creditBtn.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs";
+                calcBox.classList.add("hidden");
+                paymentBox.classList.remove("hidden");
+            } else {
+                creditBtn.className = "p-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-blue-700 font-bold text-xs";
+                fullBtn.className = "p-3 rounded-xl border-2 border-slate-200 text-slate-600 font-bold text-xs";
+                calcBox.classList.remove("hidden");
+                paymentBox.classList.add("hidden");
+
+                const initialPay = selectedCar.price * 0.3;
+                const monthlyPay = ((selectedCar.price - initialPay) * 1.54) / 36;
+
+                document.getElementById("initialPayText").innerText = initialPay.toLocaleString('uz-UZ') + " UZS";
+                document.getElementById("monthlyPayText").innerText = Math.round(monthlyPay).toLocaleString('uz-UZ') + " UZS";
+            }
+        }
+
+        function submitOrder() {
+            const name = document.getElementById("buyerName").value.trim();
+            const passport = document.getElementById("buyerPassport").value.trim();
+            const phone = document.getElementById("buyerPhone").value.trim();
+
+            if(!name || !passport || !phone) {
+                alert("Iltimos, ma'lumotlarni to'liq kiriting!");
+                return;
+            }
+
+            if(purchaseType === 'full') {
+                alert(`🛒 Onlayn xarid tasdiqlandi!\n\nXaridor: ${name}\nAvtomobil: ${selectedCar.brand} ${selectedCar.model}\nTez orada shartnoma raqamingiz telefoningizga yuboriladi.`);
+            } else {
+                alert(`🏦 Avtokredit arizasi qabul qilindi!\n\nXaridor: ${name}\nModel: ${selectedCar.brand} ${selectedCar.model}\nSkoring natijasi 5 daqiqada SMS orqali yuboriladi.`);
+            }
+            closeModal();
+        }
+    </script>
+</body>
+</html>
